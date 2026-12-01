@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tiendita de Calidad</title>
+  <title>Tiendita de Calidad — Edición Navideña</title>
   <style>
     :root {
-      --bg: #0f0d10;
-      --card-bg: #181417;
-      --card-bg-hover: #211a1f;
-      --border: #2f2328;
-      --border-accent: #8b2635;
-      --text-main: #f5f0f2;
-      --text-muted: #a39298;
+      --bg: #09100d;
+      --card-bg: #111c17;
+      --card-bg-hover: #172720;
+      --border: #20382d;
+      --border-accent: #c1121f;
+      --text-main: #f4f7f5;
+      --text-muted: #8fa99c;
       --accent: #e63946;
-      --accent-glow: rgba(230, 57, 70, 0.25);
-      --accent-soft: rgba(230, 57, 70, 0.12);
-      --pass-green: #10b981;
-      --pass-soft: rgba(16, 185, 129, 0.15);
+      --accent-glow: rgba(230, 57, 70, 0.35);
+      --accent-soft: rgba(230, 57, 70, 0.14);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --pass-green: #2ec4b6;
+      --pass-soft: rgba(46, 196, 182, 0.14);
       --alert-orange: #f59e0b;
-      --alert-soft: rgba(245, 158, 11, 0.15);
+      --alert-soft: rgba(245, 158, 11, 0.16);
       --accent-gold: #f59e0b;
       --accent-silver: #cbd5e1;
       --accent-bronze: #d97706;
@@ -37,18 +39,48 @@
 
     body {
       background-color: var(--bg);
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(139, 38, 53, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(230, 57, 70, 0.08) 0%, transparent 45%);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(193, 18, 31, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(251, 191, 36, 0.1) 0%, transparent 38%),
+        radial-gradient(circle at 80% 85%, rgba(27, 67, 50, 0.25) 0%, transparent 45%);
       color: var(--text-main);
       font-family: var(--font-sans);
       padding: 1.25rem 0.85rem;
       display: flex;
       justify-content: center;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    .container { width: 100%; max-width: 1300px; }
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.55);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(102vh) translateX(25px); opacity: 0; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1300px;
+      position: relative;
+      z-index: 2;
+    }
 
     header {
       margin-bottom: 1.2rem;
@@ -59,26 +91,37 @@
       justify-content: space-between;
     }
 
-    .brand-title { display: flex; align-items: center; gap: 0.6rem; }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
 
     .brand-icon {
-      width: 28px;
-      height: 28px;
-      background: linear-gradient(135deg, var(--accent), #7c1a22);
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--accent), #800f2f);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 12px var(--accent-glow);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
 
-    .brand-icon svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.2; }
+    .brand-icon svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 2;
+    }
 
     .main-tabs {
       display: flex;
       gap: 0.5rem;
       align-items: center;
-      background: rgba(24, 20, 23, 0.8);
+      background: rgba(17, 28, 23, 0.85);
       padding: 0.25rem;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -100,24 +143,44 @@
       transition: all 0.2s ease;
     }
 
-    .main-tab-btn svg { width: 15px; height: 15px; stroke-width: 2; stroke: currentColor; fill: none; }
+    .main-tab-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+    }
+
     .main-tab-btn:hover { color: var(--text-main); }
+
     .main-tab-btn.active {
-      background: linear-gradient(135deg, #2b1f24, #1f171b);
+      background: linear-gradient(135deg, #1b3328, #12231c);
       border: 1px solid var(--border-accent);
       color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .festive-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
     }
 
     .nav-wrapper {
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(15, 13, 16, 0.95);
+      background: rgba(9, 16, 13, 0.94);
       backdrop-filter: blur(8px);
       margin-bottom: 1.25rem;
       padding: 0.4rem 0;
-      border-bottom: 1px solid rgba(47, 35, 40, 0.6);
+      border-bottom: 1px solid rgba(32, 56, 45, 0.75);
     }
 
     .scroll-hint-bar {
@@ -135,11 +198,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      color: var(--accent);
+      color: var(--gold);
       animation: pulseText 2s infinite ease-in-out;
     }
 
-    @keyframes pulseText { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; transform: translateX(2px); } }
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; transform: translateX(2px); }
+    }
 
     .nav-categories {
       display: flex;
@@ -169,7 +235,7 @@
       transition: all 0.2s ease;
     }
 
-    .cat-btn svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; fill: none; }
+    .cat-btn svg { width: 13px; height: 13px; stroke: var(--gold); stroke-width: 2; fill: none; }
     .cat-btn:hover { color: #fff; border-color: var(--accent); background: var(--card-bg-hover); transform: translateY(-1px); }
 
     .view-content { display: none; }
@@ -186,19 +252,28 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .category-title { font-size: 0.95rem; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+    .category-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
 
     .category-count {
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(251, 191, 36, 0.35);
       padding: 0.1rem 0.45rem;
       border-radius: 10px;
     }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 0.75rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 0.75rem;
+    }
 
     .card {
       background: var(--card-bg);
@@ -212,91 +287,105 @@
       position: relative;
       overflow: hidden;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     .card::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0; transition: opacity 0.2s ease;
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--pass-green));
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
     }
 
-    .card:hover { background: var(--card-bg-hover); border-color: var(--border-accent); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    .card:hover {
+      background: var(--card-bg-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
     .card:hover::before { opacity: 1; }
 
-    .product-name { font-size: 0.86rem; font-weight: 600; line-height: 1.3; color: var(--text-main); word-break: break-word; margin-bottom: 0.65rem; }
-
-    .stock-indicator {
-      display: flex; align-items: center; gap: 0.35rem; font-family: var(--font-mono);
-      font-size: 0.68rem; font-weight: 600; padding: 0.2rem 0.45rem; border-radius: 4px;
-      width: fit-content; margin-bottom: 0.65rem;
+    .product-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-main);
+      word-break: break-word;
+      margin-bottom: 0.65rem;
     }
 
-    .stock-normal { background: var(--pass-soft); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--pass-green); }
-    .stock-low { background: var(--alert-soft); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--alert-orange); }
+    .stock-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      width: fit-content;
+      margin-bottom: 0.65rem;
+    }
+
+    .stock-normal { background: var(--pass-soft); border: 1px solid rgba(46, 196, 182, 0.32); color: var(--pass-green); }
+    .stock-low { background: var(--alert-soft); border: 1px solid rgba(245, 158, 11, 0.38); color: var(--alert-orange); }
     .stock-indicator svg { width: 11px; height: 11px; stroke-width: 2.5; stroke: currentColor; fill: none; }
 
-    .card-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 0.45rem; }
-    .price-label { font-size: 0.62rem; color: var(--text-muted); font-family: var(--font-mono); text-transform: uppercase; margin-bottom: 0.1rem; }
-    .product-price { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 0.45rem;
+    }
+
+    .price-label {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      margin-bottom: 0.1rem;
+    }
+
+    .product-price {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
     .currency-symbol { color: var(--accent); font-size: 0.78rem; margin-right: 2px; }
 
     .leaderboard-container { max-width: 650px; margin: 0.5rem auto 2rem auto; }
     .leaderboard-table { width: 100%; border-collapse: separate; border-spacing: 0 0.4rem; margin-top: 0.8rem; font-size: 0.86rem; }
     .leaderboard-table th { text-align: left; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); padding: 0.4rem 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    
-    .leaderboard-table tbody tr { background: var(--card-bg); box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: all 0.15s ease; }
+    .leaderboard-table tbody tr { background: var(--card-bg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); transition: all 0.15s ease; }
     .leaderboard-table tbody tr td { padding: 0.65rem 0.8rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .leaderboard-table tbody tr td:first-child { border-left: 1px solid var(--border); border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
     .leaderboard-table tbody tr td:last-child { border-right: 1px solid var(--border); border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
-
     .rank-cell { width: 55px; font-family: var(--font-mono); font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; gap: 0.35rem; color: var(--text-muted); }
     .rank-cell svg { width: 14px; height: 14px; fill: currentColor; }
     .leaderboard-name { font-weight: 600; color: #fff; }
     .leaderboard-amount { text-align: right; font-family: var(--font-mono); font-weight: 800; color: var(--accent); font-size: 0.95rem; }
 
-    /* ESTILOS DEL MEME 69 - Ajustados para evitar espacios sobrantes */
-    .amount-wrap { 
-      display: flex; 
-      flex-direction: column; 
-      align-items: flex-end; 
-      gap: 0.35rem; 
-    }
-    
+    .amount-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
     .nice-badge {
       font-size: 0.65rem; font-weight: 800; color: var(--nice-pink);
       background: rgba(244, 114, 182, 0.15); border: 1px solid rgba(244, 114, 182, 0.4);
-      padding: 0.2rem 0.45rem; border-radius: 4px;
-      box-shadow: 0 0 6px rgba(244, 114, 182, 0.3);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: max-content;
-      line-height: 1;
+      padding: 0.2rem 0.45rem; border-radius: 4px; box-shadow: 0 0 6px rgba(244, 114, 182, 0.3);
+      display: inline-flex; align-items: center; justify-content: center; width: max-content; line-height: 1;
     }
-
-    .nice-text {
-      font-family: var(--font-mono); 
-      text-transform: uppercase; 
-      letter-spacing: 0.05em;
-    }
-
-    .lenny-face {
-      font-family: var(--font-sans);
-      letter-spacing: normal;
-      margin-left: 0.3rem;
-      white-space: nowrap;
-    }
-    
+    .nice-text { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+    .lenny-face { font-family: var(--font-sans); letter-spacing: normal; margin-left: 0.3rem; white-space: nowrap; }
     .base-69 { color: var(--nice-pink); font-size: 1.05rem; text-shadow: 0 0 5px rgba(244, 114, 182, 0.4); }
-    
-    /* Nuevo estilo para el excedente: Más brillante y notorio */
-    .resto-69 { 
-      font-size: 0.88rem; 
-      color: #fce7f3; 
-      font-weight: 800; 
-      text-shadow: 0 0 4px rgba(252, 231, 243, 0.4);
-      margin-left: 0.15rem;
-    }
+    .resto-69 { font-size: 0.88rem; color: #fce7f3; font-weight: 800; text-shadow: 0 0 4px rgba(252, 231, 243, 0.4); margin-left: 0.15rem; }
 
     .row-top-1 { background: linear-gradient(90deg, rgba(245, 158, 11, 0.12) 0%, var(--card-bg) 100%) !important; }
     .row-top-1 td:first-child { border-left: 3px solid var(--accent-gold) !important; }
@@ -315,19 +404,24 @@
 </head>
 <body>
 
+  <div class="snow-container" id="snow-container"></div>
+
   <div class="container">
     <header>
       <div class="brand-title">
-        <div class="brand-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L9 7h6l-3-5zm0 5L7 13h10l-5-6zm0 6L5 20h14l-7-7zm0 7v2"></path></svg>
+        </div>
         <nav class="main-tabs">
           <button id="btn-tab-catalogo" class="main-tab-btn active" onclick="cambiarPestana('catalogo')">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Catálogo
           </button>
-          <button id="btn-tab-leaderboard" class="main-tab-btn" onclick="cambiarPestana('leaderboard')">
+          <button id="btn-tab-leaderboard" class="main-tab-btn" style="display: none;" onclick="cambiarPestana('leaderboard')">
             <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7"></path><path d="M14 14.66V17c0 .55.45 1 1 1h2"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg> Leaderboard
           </button>
         </nav>
       </div>
+      <span class="festive-tag">❄ QA XMAS</span>
     </header>
 
     <div id="loading" class="state-msg">Cargando datos verificados...</div>
@@ -344,7 +438,7 @@
       <div id="empty-catalogo" class="state-msg" style="display: none;">No hay productos con stock disponibles.</div>
     </main>
 
-    <main id="vista-leaderboard" class="view-content">
+    <main id="vista-leaderboard" class="view-content" style="display: none;">
       <div class="leaderboard-container">
         <div class="category-header">
           <h2 id="leaderboard-titulo" class="category-title">Ranking de clientes</h2>
@@ -370,6 +464,21 @@
     const CSV_INVENTARIO_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTng6-nhK011yxjpHwNRUKvAufE1rRzDmwQB2qKA1UAASIPnV0rX3EzbDO5-ybS_v1OZoys-n9ynTmE/pub?gid=0&single=true&output=csv';
     const CSV_LEADERBOARD_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTng6-nhK011yxjpHwNRUKvAufE1rRzDmwQB2qKA1UAASIPnV0rX3EzbDO5-ybS_v1OZoys-n9ynTmE/pub?gid=2073725424&single=true&output=csv';
 
+    function generarNieve() {
+      const container = document.getElementById('snow-container');
+      const copos = ['❄', '•', '❅'];
+      let html = '';
+      for (let i = 0; i < 28; i++) {
+        const left = Math.random() * 100;
+        const size = (Math.random() * 0.55 + 0.45).toFixed(2);
+        const duration = (Math.random() * 8 + 7).toFixed(1);
+        const delay = (Math.random() * 8).toFixed(1);
+        const copo = copos[i % copos.length];
+        html += `<span class="snowflake" style="left:${left}%;font-size:${size}rem;animation-duration:${duration}s;animation-delay:-${delay}s;">${copo}</span>`;
+      }
+      container.innerHTML = html;
+    }
+
     function configurarTituloFechaLeaderboard() {
       const fecha = new Date();
       const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -379,6 +488,7 @@
 
     function getCategoryIcon(catName) {
       const c = catName.toLowerCase();
+      if (c === 'fit') return `<svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>`;
       if (c.includes('chocolate')) return `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>`;
       if (c.includes('galleta')) return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="8.5" cy="8.5" r="1.5"></circle><circle cx="15.5" cy="9.5" r="1.5"></circle><circle cx="10" cy="14" r="1"></circle><circle cx="14.5" cy="14.5" r="1.5"></circle></svg>`;
       if (c.includes('bebida')) return `<svg viewBox="0 0 24 24"><path d="M18 2h-12a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-16a2 2 0 0 0-2-2z"></path><line x1="12" y1="6" x2="12" y2="10"></line><circle cx="12" cy="15" r="2"></circle></svg>`;
@@ -412,6 +522,7 @@
     }
 
     async function inicializar() {
+      generarNieve();
       configurarTituloFechaLeaderboard();
 
       const loadingEl = document.getElementById('loading');
@@ -419,15 +530,9 @@
       const navEl = document.getElementById('nav-categorias');
       const contenedorEl = document.getElementById('contenedor-categorias');
       const emptyCatalogo = document.getElementById('empty-catalogo');
-      const leaderboardBody = document.getElementById('leaderboard-body');
-      const leaderboardCount = document.getElementById('leaderboard-count');
-      const emptyLeaderboard = document.getElementById('empty-leaderboard');
 
       try {
-        const [inventarioData, leaderboardData] = await Promise.all([
-          cargarCSV(CSV_INVENTARIO_URL),
-          cargarCSV(CSV_LEADERBOARD_URL).catch(() => [])
-        ]);
+        const inventarioData = await cargarCSV(CSV_INVENTARIO_URL);
 
         loadingEl.style.display = 'none';
 
@@ -443,7 +548,10 @@
         } else {
           const categoriasMap = {};
           itemsValidos.forEach(item => {
-            const categoria = (item.categoria || '').trim() || 'Chocolates';
+            let categoria = (item.categoria || '').trim() || 'Chocolates';
+            if (categoria.toLowerCase() === 'galletas saludables') {
+              categoria = 'Fit';
+            }
             if (!categoriasMap[categoria]) categoriasMap[categoria] = [];
             categoriasMap[categoria].push(item);
           });
@@ -485,53 +593,9 @@
               </section>`;
           }).join('');
         }
-
-        const ranking = (leaderboardData || [])
-          .map(r => ({ nombre: (r.nombre || '').trim(), consumo: parseConsumo(r.consumo || r.precio || r.total || r.saldo || '') }))
-          .filter(r => r.nombre.length > 0)
-          .sort((a, b) => b.consumo - a.consumo);
-
-        leaderboardCount.textContent = `${ranking.length} registrados`;
-
-        if (ranking.length === 0) {
-          emptyLeaderboard.style.display = 'block';
-        } else {
-          let posActual = 1;
-          let ultimoMonto = null;
-
-          leaderboardBody.innerHTML = ranking.map((entry, idx) => {
-            if (idx > 0 && entry.consumo !== ultimoMonto) posActual = idx + 1;
-            ultimoMonto = entry.consumo;
-
-            let filaClase = '';
-            let medalIcon = '';
-
-            if (posActual === 1) { filaClase = 'class="row-top-1"'; medalIcon = `<svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>`; }
-            else if (posActual === 2) { filaClase = 'class="row-top-2"'; medalIcon = `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>`; }
-            else if (posActual === 3) { filaClase = 'class="row-top-3"'; medalIcon = `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>`; }
-
-            let consumoHTML = `S/ ${entry.consumo.toFixed(2)}`;
-            if (entry.consumo >= 69) {
-              const resto = entry.consumo - 69;
-              consumoHTML = `
-                <div class="amount-wrap">
-                  <div class="nice-badge">
-                    <span class="nice-text">NICE</span>
-                    <span class="lenny-face">( ͡° ͜ʖ ͡°)</span>
-                  </div>
-                  <div>S/ <span class="base-69">69.00</span>${resto > 0 ? `<span class="resto-69">+ ${resto.toFixed(2)}</span>` : ``}</div>
-                </div>`;
-            }
-
-            return `
-              <tr ${filaClase}>
-                <td><div class="rank-cell">${medalIcon} #${posActual}</div></td>
-                <td class="leaderboard-name">${entry.nombre}</td>
-                <td class="leaderboard-amount">${consumoHTML}</td>
-              </tr>`;
-          }).join('');
-        }
-      } catch (err) { loadingEl.textContent = 'Error al cargar los datos.'; }
+      } catch (err) {
+        loadingEl.textContent = 'Error al cargar los datos.';
+      }
     }
 
     inicializar();
